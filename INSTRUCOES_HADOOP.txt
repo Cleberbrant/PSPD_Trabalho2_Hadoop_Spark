@@ -1,0 +1,359 @@
+==============================================================================
+INSTRUÇÕES DE EXECUÇÃO - HADOOP
+==============================================================================
+
+TRABALHO 2 - PSPD 2025/2
+Framework: Apache Hadoop MapReduce
+
+Alunos:
+- Cleber de Oliveira Brant (200061216)
+- Matheus Ferreira Diogo (200024949)
+- Milena Beatriz Aires de Santana Dias (190093625)
+- Sabrina Caldas Berno (211029586)
+
+==============================================================================
+PRÉ-REQUISITOS
+==============================================================================
+
+Sistema Operacional: Ubuntu 24.04 LTS (ou similar)
+Java: OpenJDK 1.8.0 (Java 8)
+Python: 3.10+
+
+Ferramentas necessárias:
+- Java 8 (Instalado automaticamente se caso nao exista)
+- Python 3
+- Jupyter Notebook OU VS Code com extensão Jupyter
+
+==============================================================================
+ESCOLHA SEU AMBIENTE DE EXECUÇÃO
+==============================================================================
+
+VS Code com extensão Jupyter
+   - Mais integrado ao editor
+   - Melhor para desenvolvimento
+   - Recomendado para quem usa VS Code
+
+==============================================================================
+INSTALAR PYTHON E FERRAMENTAS
+==============================================================================
+
+Instalar pacotes necessários para criar venv:
+
+sudo apt-get install -y python3-full python3-pip
+
+Verificar versão do Python:
+
+python3 --version
+
+Saída esperada:
+Python 3.10.X ou superior
+
+==============================================================================
+PASSO 1: CRIAR AMBIENTE VIRTUAL (VENV)
+==============================================================================
+
+⚠️ IMPORTANTE: Ubuntu 24.04+ requer uso de venv (não instalar globalmente)
+
+Criar o ambiente virtual:
+
+python3 -m venv venv
+
+Aguarde alguns segundos. Uma pasta 'venv' será criada.
+
+Verificar se venv foi criado:
+
+ls -la venv/
+
+Deve conter: bin/, lib/, include/, pyvenv.cfg
+
+==============================================================================
+PASSO 2: ATIVAR AMBIENTE VIRTUAL
+==============================================================================
+
+Ativar o venv:
+
+source venv/bin/activate
+
+IMPORTANTE: Após ativar, o prompt mudará para:
+
+(venv) usuario@maquina:~/PSPD_Trabalho2_Hadoop_Spark/Hadoop$
+
+O prefixo (venv) indica que o ambiente está ativado.
+
+Verificar se venv está ativo:
+
+which python
+
+Saída esperada:
+/home/usuario/.../PSPD_Trabalho2_Hadoop_Spark/Hadoop/venv/bin/python
+
+Se a saída for /usr/bin/python3, o venv NÃO está ativado!
+
+==============================================================================
+PASSO 3: INSTALAR DEPENDÊNCIAS PYTHON
+==============================================================================
+
+⚠️ IMPORTANTE: Executar COM VENV ATIVADO (deve aparecer (venv) no prompt)
+
+Instalar dependências do requirements.txt:
+
+pip install -r requirements.txt
+
+Saída esperada:
+Successfully installed notebook-7.0.6 ipykernel-6.27.1 jupyter-1.0.0 ...
+
+Verificar instalação:
+
+pip list | grep -E "notebook|ipykernel|jupyter"
+
+Deve listar:
+ipykernel     6.27.1
+jupyter       1.0.0
+notebook      7.0.6
+
+==============================================================================
+PASSO 4: EXECUTAR COM VS CODE (RECOMENDADO)
+==============================================================================
+
+Se preferir usar VS Code:
+
+1. Instalar VS Code (se ainda não tiver):
+   https://code.visualstudio.com/
+
+2. Instalar extensões necessárias no VS Code:
+   - Python (ms-python.python)
+   - Jupyter (ms-toolsai.jupyter)
+
+   Para instalar:
+   - Abrir VS Code
+   - Ctrl+Shift+X (ou View → Extensions)
+   - Buscar "Python" e instalar
+   - Buscar "Jupyter" e instalar
+
+3. Abrir pasta do projeto no VS Code:
+   - File → Open Folder...
+   - Selecionar: PSPD_Trabalho2_Hadoop_Spark/Hadoop
+
+4. Abrir o notebook:
+   - No explorador de arquivos, clicar em:
+     PSPD_Hadoop_Cluster_Performance.ipynb
+
+5. Selecionar kernel do venv (PASSO CRÍTICO):
+
+   a) No canto superior direito do notebook, clicar no seletor de kernel:
+      [Python 3.X.X] ▼
+
+   b) Selecionar "Select Another Kernel..."
+
+   c) Selecionar "Python Environments..."
+
+   d) Escolher o interpretador do venv:
+      ./venv/bin/python
+      OU
+      Python 3.12.3 ('venv': venv)
+
+   e) Aguardar alguns segundos até aparecer:
+      "Python 3.X.X ('venv': venv)" no canto superior direito
+
+6. Verificar se kernel está correto:
+   - O seletor de kernel deve mostrar algo como:
+     "Python 3.12.3 ('venv': venv)"
+   - NÃO deve mostrar apenas "Python 3.12.3" (sem o venv)
+
+7. Se kernel do venv não aparecer:
+   
+   No terminal (COM venv ativado):
+   
+   source venv/bin/activate
+   python -m ipykernel install --user --name=hadoop-venv --display-name="Python (Hadoop venv)"
+   
+   Depois:
+   - Fechar e reabrir VS Code
+   - Abrir notebook novamente
+   - Selecionar kernel: "Python (Hadoop venv)"
+
+==============================================================================
+PASSO 8: EXECUTAR CÉLULAS DO NOTEBOOK (EM ORDEM)
+==============================================================================
+
+⚠️ IMPORTANTE: Executar células SEQUENCIALMENTE!
+   NÃO usar "Run All" ou "Execute tudo"!
+   Algumas células precisam de tempo para completar.
+
+Para executar célula:
+- Jupyter: Clicar no botão ▶ ou pressionar Shift+Enter
+- VS Code: Clicar no ▶ à esquerda da célula ou Shift+Enter
+
+Ordem de execução:
+
+Célula 1: Instalação do Hadoop
+   - Instala Hadoop em /opt/hadoop
+   - ⚠️ PEDIRÁ SENHA SUDO (digite sua senha)
+   - Duração: ~2 minutos
+   - Saída: "✅ Hadoop instalado com sucesso!"
+
+Célula 2: Configuração do JAVA_HOME
+   - Configura variável de ambiente Java
+   - Instantâneo
+   - Saída: "✅ JAVA_HOME configurado"
+
+Célula 3: Configurar SSH sem senha
+   - Necessário para comunicação entre nós Hadoop
+   - Duração: ~30 segundos
+   - Saída: "✅ SSH configurado sem senha"
+
+Célula 4: Configurar HDFS
+   - Edita arquivo: core-site.xml
+   - Instantâneo
+   - Saída: "✅ core-site.xml configurado"
+
+Célula 5: Configurar YARN
+   - Edita arquivo: yarn-site.xml
+   - Instantâneo
+   - Saída: "✅ yarn-site.xml configurado"
+
+Célula 6: Configurar MapReduce
+   - Edita arquivo: mapred-site.xml
+   - Instantâneo
+   - Saída: "✅ mapred-site.xml configurado"
+
+Célula 7: Formatar NameNode
+   - Formata sistema de arquivos HDFS
+   - ⚠️ EXECUTAR APENAS UMA VEZ (primeira execução)
+   - Duração: ~10 segundos
+   - Saída: "Storage directory has been successfully formatted"
+
+Célula 8: Iniciar Cluster Hadoop
+   - Inicia NameNode, DataNode, ResourceManager, NodeManager
+   - Duração: ~30-60 segundos
+   - ⚠️ AGUARDAR mensagem "✅ Cluster Hadoop iniciado!"
+   - Saída: Lista de processos Java rodando
+
+Célula 9: Verificar Interfaces Web
+   - Testa acesso às interfaces web do Hadoop
+   - Instantâneo
+   - Saída: Status HTTP das URLs (200 = OK, 302 = Redirect)
+   - ⚠️ ABRIR NO NAVEGADOR:
+     * http://localhost:9870 (NameNode)
+     * http://localhost:8088 (ResourceManager)
+
+Célula 10: Gerar Dataset (20 MB)
+   - Cria arquivo de texto com palavras técnicas
+   - Simula distribuição realista (Lei de Zipf)
+   - Duração: ~30-45 segundos
+   - Saída: "✅ Dataset gerado com XXX caracteres"
+
+Célula 11: Upload para HDFS
+   - Carrega dataset no sistema de arquivos distribuído
+   - Duração: ~15 segundos
+   - Saída: "✅ Arquivo enviado para HDFS"
+
+Célula 12: Executar WordCount MapReduce
+   - Processa dataset com job MapReduce
+   - Conta frequência de cada palavra
+   - Duração: ~25-30 segundos
+   - ⚠️ OBSERVE PROGRESSO no terminal (map/reduce tasks)
+   - Saída: "✅ WordCount completado"
+
+Células 13-17: Testes de Configuração
+   - Aplica 5 mudanças de configuração
+   - Testa impacto no comportamento do Hadoop
+   - Cada célula modifica um parâmetro
+   - Duração total: ~3-5 minutos
+   - Saídas:
+     Célula 13: Replicação 1→2
+     Célula 14: Memória NodeManager 2048→4096 MB
+     Célula 15: Blocksize 128→64 MB
+     Célula 16: Memória tasks Map/Reduce
+     Célula 17: Compressão Snappy
+
+Célula 18: Monitoramento HDFS
+   - Exibe métricas do sistema de arquivos
+   - Instantâneo
+   - Saída: Capacidade, uso, blocos replicados
+
+Célula 19: Parar Cluster
+   - Para todos os serviços Hadoop
+   - Duração: ~10 segundos
+   - Saída: "✅ Cluster Hadoop parado"
+
+==============================================================================
+PASSO 9: VERIFICAR RESULTADOS
+==============================================================================
+
+Durante a execução (após Célula 8), abra no navegador:
+
+Interface NameNode:
+http://localhost:9870
+
+- Ver status do HDFS
+- Capacidade e uso de disco
+- DataNodes ativos
+- Blocos replicados
+
+Interface ResourceManager:
+http://localhost:8088
+
+- Jobs MapReduce em execução
+- Histórico de aplicações
+- Uso de memória e CPU
+- Tasks completadas
+
+Interface DataNode:
+http://localhost:9864
+
+- Status do nó de dados
+- Blocos armazenados
+
+Interface NodeManager:
+http://localhost:8042
+
+- Containers em execução
+- Logs de aplicações
+
+==============================================================================
+PASSO 10: INTERPRETAR RESULTADOS DO WORDCOUNT
+==============================================================================
+
+Após Célula 12, os resultados estarão em:
+/opt/hadoop/output/
+
+Para visualizar:
+
+!cat /opt/hadoop/output/part-r-00000 | head -20
+
+Formato de saída:
+palavra1    frequência1
+palavra2    frequência2
+...
+
+Palavras mais comuns esperadas:
+- "data", "hadoop", "spark", "big", "processing", etc.
+
+==============================================================================
+PASSO 11: PARAR CLUSTER (QUANDO TERMINAR)
+==============================================================================
+
+Opção 1 - Executar Célula 19 do notebook
+
+Opção 2 - Executar no terminal:
+
+/opt/hadoop/sbin/stop-all.sh
+
+Verificar se parou:
+
+jps
+
+Saída esperada: Apenas "Jps" (nenhum processo Hadoop)
+
+==============================================================================
+PASSO 12: DESATIVAR VENV (QUANDO TERMINAR TUDO)
+==============================================================================
+
+Para sair do ambiente virtual:
+
+deactivate
+
+O prompt voltará ao normal (sem o prefixo (venv)):
+
+usuario@maquina:~/PSPD_Trabalho2_Hadoop_Spark/Hadoop$

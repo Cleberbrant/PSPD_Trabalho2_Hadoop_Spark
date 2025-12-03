@@ -1,0 +1,12 @@
+==============================================================================
+LINKS IMPORTANTES
+==============================================================================
+
+Link video apresentacao:
+https://www.youtube.com/watch?v=rDZWsRQR4h4
+
+Link google colab spark:
+Notebook: PSPD_Spark_Streaming_RedesSociais_Dashboard.ipynb
+https://colab.research.google.com/drive/1X2E1M0ysei0IGPlWKWMwuOu4h8UAo6_4?usp=sharing
+
+==============================================================================

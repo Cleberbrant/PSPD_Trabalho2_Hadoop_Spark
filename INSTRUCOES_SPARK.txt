@@ -1,0 +1,206 @@
+==============================================================================
+INSTRUÇÕES DE EXECUÇÃO - SPARK STREAMING
+==============================================================================
+
+TRABALHO 2 - PSPD 2025/2
+Framework: Apache Spark com Kafka e Visualização
+
+Alunos:
+- Cleber de Oliveira Brant (200061216)
+- Matheus Ferreira Diogo (200024949)
+- Milena Beatriz Aires de Santana Dias (190093625)
+- Sabrina Caldas Berno (211029586)
+
+==============================================================================
+AMBIENTE DE EXECUÇÃO: GOOGLE COLAB
+==============================================================================
+
+O notebook Spark foi desenvolvido para execução no Google Colab
+(não requer instalação local de Spark/Kafka).
+
+==============================================================================
+PASSO 1: ACESSAR GOOGLE COLAB
+==============================================================================
+
+Link do notebook público:
+https://colab.research.google.com/drive/1X2E1M0ysei0IGPlWKWMwuOu4h8UAo6_4?usp=sharing
+
+OU
+
+Fazer upload do arquivo:
+PSPD_Spark_Streaming_Dashboard.ipynb
+
+Para fazer upload:
+1. Acesse: https://colab.research.google.com
+2. Clique em "Upload" (ou Arquivo → Fazer upload de notebook)
+3. Selecione o arquivo .ipynb
+
+==============================================================================
+PASSO 2: FAZER CÓPIA NO GOOGLE DRIVE (RECOMENDADO)
+==============================================================================
+
+No menu do Colab:
+Arquivo → Salvar uma cópia no Drive
+
+Isso garante que você possa editar e salvar alterações.
+
+==============================================================================
+PASSO 3: EXECUTAR CÉLULAS (EM ORDEM - NÃO USAR "RUN ALL")
+==============================================================================
+
+⚠️ IMPORTANTE: EXECUTAR CÉLULAS SEQUENCIALMENTE!
+   NÃO usar "Ambiente de execução → Executar tudo"
+   Kafka precisa de tempo para inicializar entre células.
+
+Célula 1: Instalação de Java, Spark e Kafka
+   - Baixa e instala Apache Spark 3.3.2
+   - Baixa e instala Apache Kafka 3.8.0
+   - Duração: ~2-3 minutos
+   - Saída esperada: "✅ Ambiente Spark Streaming pronto!"
+
+Célula 2: Iniciar Kafka
+   - Inicia Zookeeper
+   - Inicia Kafka Broker
+   - Duração: ~30 segundos
+   - ⚠️ AGUARDAR mensagem "✅ Kafka pronto para uso!"
+
+Célula 3: Criar Tópicos Kafka
+   - Cria tópico: social-input
+   - Cria tópico: wordcount-output
+   - Duração: ~5 segundos
+   - Saída: Lista de tópicos criados
+
+Célula 4: Instalar Bibliotecas Python
+   - Instala: kafka-python, matplotlib, wordcloud, pandas
+   - Duração: ~1 minuto
+   - Saída: Versões das bibliotecas instaladas
+
+Célula 5: Simulador de Tweets
+   - Gera 60 tweets (1 por segundo durante 1 minuto)
+   - Envia para tópico Kafka: social-input
+   - Duração: ~60 segundos
+   - Saída: "📤 10 tweets enviados...", "📤 20 tweets enviados...", etc.
+
+Célula 6: Criar Spark Session
+   - Configura Spark com suporte a Kafka
+   - Baixa dependências necessárias
+   - Duração: ~30 segundos
+   - Saída: "✅ Spark Session criada!"
+
+Célula 7: Configurar Stream de Entrada
+   - Conecta Spark ao tópico Kafka: social-input
+   - Define schema dos tweets
+   - Duração: Instantâneo
+   - Saída: "✅ Stream de entrada configurado!"
+
+Célula 8: Processar WordCount
+   - Divide tweets em palavras
+   - Conta frequência de cada palavra
+   - Duração: Instantâneo
+   - Saída: "✅ Processamento WordCount configurado!"
+
+Célula 9: Escrever Resultados no Kafka
+   - Envia contagem para tópico: wordcount-output
+   - Inicia streaming query
+   - Duração: Roda em background
+   - Saída: "✅ Query de streaming iniciada!"
+
+Célula 10: Visualização em Tempo Real
+   - Consome resultados do Kafka
+   - Gera gráfico de barras (Top 20 palavras)
+   - Gera nuvem de palavras
+   - Atualiza a cada 5 mensagens
+   - Duração: ~1-2 minutos (até timeout)
+   - Saída: Gráficos atualizados dinamicamente
+
+==============================================================================
+PASSO 4: VISUALIZAR RESULTADOS
+==============================================================================
+
+Na Célula 10, você verá dois gráficos lado a lado:
+
+GRÁFICO 1 (Esquerda): Top 20 Palavras Mais Frequentes
+- Gráfico de barras horizontais
+- Palavras no eixo Y, contagem no eixo X
+- Atualiza dinamicamente
+
+GRÁFICO 2 (Direita): Nuvem de Palavras
+- Palavras mais frequentes aparecem maiores
+- Cores variadas
+- Visualização completa do vocabulário
+
+Exemplos de palavras esperadas:
+- "data", "spark", "machine", "learning", "big", "apache", etc.
+
+==============================================================================
+JUSTIFICATIVAS TÉCNICAS (CONFORME ENUNCIADO)
+==============================================================================
+
+1. ENTRADA DE DADOS: Simulador de Tweets (não rede social real)
+
+JUSTIFICATIVA:
+- API do Discord requer OAuth 2.0 e bot registrado
+- Limitações do Google Colab: não permite servidores externos persistentes
+- Requisitos de autenticação incompatíveis com ambiente efêmero do Colab
+
+SOLUÇÃO ADOTADA:
+- Simulador Python que gera tweets realistas
+- Vocabulário técnico sobre Big Data/ML
+- Distribuição natural de palavras (Lei de Zipf)
+- Timestamp e user simulados
+
+2. SAÍDA DE DADOS: Matplotlib + WordCloud (não Elastic/Kibana)
+
+JUSTIFICATIVA:
+- ElasticSearch requer instalação nativa (incompatível com Colab)
+- Kibana exige configuração de rede avançada não disponível
+- Integração Kafka → Elastic → Kibana exige containers (não suportado)
+
+SOLUÇÃO ADOTADA:
+- Visualização com bibliotecas Python nativas
+- Gráfico de barras com Matplotlib
+- Nuvem de palavras com WordCloud
+- Atualização dinâmica com IPython.display.clear_output()
+
+==============================================================================
+ESTRUTURA DO NOTEBOOK
+==============================================================================
+
+Total de células: 10
+
+Seção 1: Inicialização (Células 1-4)
+- Instalação de dependências
+- Configuração de ambiente
+
+Seção 2: Geração de Dados (Célula 5)
+- Simulador de tweets
+
+Seção 3: Spark Streaming (Células 6-9)
+- Configuração de Spark
+- Processamento de streams
+- Integração com Kafka
+
+Seção 4: Visualização (Célula 10)
+- Dashboard interativo
+- Gráficos dinâmicos
+
+==============================================================================
+OBSERVAÇÕES IMPORTANTES
+==============================================================================
+
+⚠️ NÃO usar "Run All" - Executar células individualmente
+⚠️ AGUARDAR cada célula completar antes da próxima
+
+==============================================================================
+TECNOLOGIAS UTILIZADAS
+==============================================================================
+
+- Apache Spark 3.3.2 (processamento distribuído)
+- Apache Kafka 3.8.0 (mensageria)
+- Zookeeper (coordenação Kafka)
+- Python 3.10
+- PySpark (API Python para Spark)
+- kafka-python (producer/consumer)
+- Matplotlib (gráficos)
+- WordCloud (nuvem de palavras)
+- IPython (visualização interativa)
